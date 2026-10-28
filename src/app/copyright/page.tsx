@@ -58,14 +58,14 @@ export default function CopyrightPage() {
         <section>
           <h2 className="text-base font-serif font-bold text-charcoal">1. Physical Book First-Sale Doctrine</h2>
           <p>
-            BookLoop supports legitimate secondary physical book exchanges. Under the principle of exhaustion (first-sale doctrine), lawful owners of lawfully acquired physical printed books have the right to resell, barter, or donate their physical copies.
+            Pustak supports legitimate secondary physical book exchanges. Under the principle of exhaustion (first-sale doctrine), lawful owners of lawfully acquired physical printed books have the right to resell, barter, or donate their physical copies.
           </p>
         </section>
 
         <section>
           <h2 className="text-base font-serif font-bold text-charcoal">2. Strict Prohibition on Commercial Photocopies & Scans</h2>
           <p>
-            BookLoop strictly forbids the creation, listing, sale, or distribution of unauthorized commercial photocopies, unauthorized scanned textbook PDFs, pirated coaching institute modules, or cracked test preparation materials.
+            Pustak strictly forbids the creation, listing, sale, or distribution of unauthorized commercial photocopies, unauthorized scanned textbook PDFs, pirated coaching institute modules, or cracked test preparation materials.
           </p>
         </section>
 
@@ -86,7 +86,7 @@ export default function CopyrightPage() {
           <div>
             <h2 className="text-xl font-serif font-bold text-charcoal">Submit a Takedown Notice</h2>
             <p className="text-xs text-charcoal-400">
-              If you believe a listing on BookLoop infringes your copyrighted work, notify our copyright agent below.
+              If you believe a listing on Pustak infringes your copyrighted work, notify our copyright agent below.
             </p>
           </div>
         </div>
@@ -144,7 +144,7 @@ export default function CopyrightPage() {
                 />
               </div>
               <div>
-                <label className="block text-xs font-semibold text-charcoal mb-1">Listing URL or ID on BookLoop:</label>
+                <label className="block text-xs font-semibold text-charcoal mb-1">Listing URL or ID on Pustak:</label>
                 <input
                   type="text"
                   value={listingUrl}

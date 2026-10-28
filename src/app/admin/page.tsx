@@ -78,7 +78,7 @@ export default function AdminModerationPage() {
             Administrative Access
           </span>
           <h1 className="text-2xl font-serif font-black text-charcoal mt-1">
-            BookLoop Moderation & Safety Console
+            Pustak Moderation & Safety Console
           </h1>
           <p className="text-charcoal-500 mt-1">
             Review abuse complaints, copyright takedown notices, and mediate rental/barter disputes.

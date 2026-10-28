@@ -5,8 +5,8 @@ import { NextRequest } from 'next/server';
 import { prisma } from './prisma';
 import { Role } from '@prisma/client';
 
-const JWT_SECRET = process.env.JWT_SECRET || 'bookloop_super_secret_jwt_key_2026_dev_mode';
-export const AUTH_COOKIE_NAME = 'bookloop_token';
+const JWT_SECRET = process.env.JWT_SECRET || 'pustak_super_secret_jwt_key_2026_dev_mode';
+export const AUTH_COOKIE_NAME = 'pustak_token';
 
 export interface AuthUserSession {
   id: string;

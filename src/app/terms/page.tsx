@@ -14,14 +14,14 @@ export default function TermsPage() {
         <section>
           <h2 className="text-base font-serif font-bold text-charcoal">1. Acceptance of Terms</h2>
           <p>
-            By accessing or using BookLoop, you agree to be bound by these Terms of Service. BookLoop operates as an online platform facilitating peer-to-peer physical book exchange, temporary textbook rental, and second-hand sales across India.
+            By accessing or using Pustak, you agree to be bound by these Terms of Service. Pustak operates as an online platform facilitating peer-to-peer physical book exchange, temporary textbook rental, and second-hand sales across India.
           </p>
         </section>
 
         <section>
           <h2 className="text-base font-serif font-bold text-charcoal">2. Peer-to-Peer Marketplace Nature</h2>
           <p>
-            BookLoop does not own, manufacture, store, or sell books listed by community users. Users are independent individuals responsible for the lawful physical ownership and accurate representation of books they list.
+            Pustak does not own, manufacture, store, or sell books listed by community users. Users are independent individuals responsible for the lawful physical ownership and accurate representation of books they list.
           </p>
         </section>
 
@@ -35,7 +35,7 @@ export default function TermsPage() {
         <section>
           <h2 className="text-base font-serif font-bold text-charcoal">4. Rental Terms and Security Deposits</h2>
           <p>
-            Rentals must be returned on or before the agreed date in equivalent condition. Refundable security deposits are settled following verified return confirmation by the book owner. In the event of dispute, BookLoop administrators review evidence objectively.
+            Rentals must be returned on or before the agreed date in equivalent condition. Refundable security deposits are settled following verified return confirmation by the book owner. In the event of dispute, Pustak administrators review evidence objectively.
           </p>
         </section>
       </div>

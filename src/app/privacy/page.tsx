@@ -20,14 +20,14 @@ export default function PrivacyPage() {
         <section>
           <h2 className="text-base font-serif font-bold text-charcoal">2. Location Privacy</h2>
           <p>
-            BookLoop does not track continuous real-time GPS locations. We use only city and optional pincode level locality information voluntarily provided by you to display books available near your campus or town.
+            Pustak does not track continuous real-time GPS locations. We use only city and optional pincode level locality information voluntarily provided by you to display books available near your campus or town.
           </p>
         </section>
 
         <section>
           <h2 className="text-base font-serif font-bold text-charcoal">3. Financial Information Protection</h2>
           <p>
-            BookLoop never stores your debit card numbers, credit card CVVs, or UPI credentials. Payments are processed through RBI-authorized payment aggregators (such as Razorpay) complying with PCI-DSS standards.
+            Pustak never stores your debit card numbers, credit card CVVs, or UPI credentials. Payments are processed through RBI-authorized payment aggregators (such as Razorpay) complying with PCI-DSS standards.
           </p>
         </section>
 

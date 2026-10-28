@@ -13,7 +13,7 @@ export function Footer() {
               <div className="w-9 h-9 rounded-xl bg-forest text-white flex items-center justify-center font-bold">
                 <BookOpen className="w-5 h-5" />
               </div>
-              <span className="font-serif font-black text-2xl tracking-tight text-white">BookLoop</span>
+              <span className="font-serif font-black text-2xl tracking-tight text-white">Pustak</span>
             </div>
             <p className="text-sm text-charcoal-200 max-w-sm leading-relaxed">
               Read More. Spend Less. Share Knowledge. India&apos;s community-powered physical book barter, rental, and academic exchange network for students and book lovers.
@@ -107,7 +107,7 @@ export function Footer() {
             <ul className="space-y-2.5 text-xs text-charcoal-200">
               <li>
                 <Link href="/how-it-works" className="hover:text-terracotta transition-colors">
-                  How BookLoop Works
+                  How Pustak Works
                 </Link>
               </li>
               <li>
@@ -136,7 +136,7 @@ export function Footer() {
 
         {/* Bottom copyright notice */}
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-charcoal-400 gap-4">
-          <p>© {new Date().getFullYear()} BookLoop Community. Built for students across India.</p>
+          <p>© {new Date().getFullYear()} Pustak Community. Built for students across India.</p>
           <p className="flex items-center gap-1">
             Made with <Heart className="w-3.5 h-3.5 text-red-500 fill-current" /> for affordable education
           </p>

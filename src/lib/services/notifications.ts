@@ -31,7 +31,7 @@ export async function createNotification(params: SendNotificationParams) {
     await prisma.emailOutbox.create({
       data: {
         to: emailTo,
-        subject: `[BookLoop] ${title}`,
+        subject: `[Pustak] ${title}`,
         body: message,
         status: process.env.EMAIL_PROVIDER === 'smtp' ? 'QUEUED' : 'SENT_TO_DEV_OUTBOX',
         sentAt: new Date(),

@@ -77,7 +77,7 @@ export function Navbar() {
             </div>
             <div>
               <span className="font-serif font-black text-xl tracking-tight text-forest block leading-none">
-                BookLoop
+                Pustak
               </span>
               <span className="text-[10px] text-charcoal-400 font-sans tracking-wider uppercase block mt-0.5">
                 Community Library
@@ -250,7 +250,7 @@ export function Navbar() {
                   href="/register"
                   className="px-3.5 py-1.5 rounded-lg bg-forest text-white text-xs font-semibold hover:bg-forest-600 transition-colors shadow-sm"
                 >
-                  Join BookLoop
+                  Join Pustak
                 </Link>
               </div>
             )}

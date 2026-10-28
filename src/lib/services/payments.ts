@@ -16,7 +16,7 @@ export interface PaymentVerificationParams {
   razorpaySignature: string;
 }
 
-const RAZORPAY_KEY_ID = process.env.RAZORPAY_KEY_ID || 'rzp_test_bookloop_sandbox';
+const RAZORPAY_KEY_ID = process.env.RAZORPAY_KEY_ID || 'rzp_test_pustak_sandbox';
 const RAZORPAY_KEY_SECRET = process.env.RAZORPAY_KEY_SECRET || 'rzp_secret_dummy_test_only';
 const ENABLE_SIMULATOR = process.env.ENABLE_PAYMENT_SIMULATOR === 'true' || process.env.NODE_ENV !== 'production';
 

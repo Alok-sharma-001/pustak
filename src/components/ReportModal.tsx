@@ -76,7 +76,7 @@ export function ReportModal({
           <CheckCircle2 className="w-14 h-14 text-emerald-600 mx-auto" />
           <h4 className="text-xl font-serif font-bold text-charcoal">Report Submitted</h4>
           <p className="text-sm text-charcoal-400 max-w-sm mx-auto">
-            Thank you for helping keep BookLoop safe. Our moderation team will investigate this report promptly.
+            Thank you for helping keep Pustak safe. Our moderation team will investigate this report promptly.
           </p>
         </div>
       ) : (

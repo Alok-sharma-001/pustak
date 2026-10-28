@@ -108,7 +108,7 @@ export default function NewListingPage() {
           <ArrowLeft className="w-3.5 h-3.5" />
           <span>Back to My Listings</span>
         </Link>
-        <h1 className="text-2xl font-serif font-black text-charcoal">List a Book on BookLoop</h1>
+        <h1 className="text-2xl font-serif font-black text-charcoal">List a Book on Pustak</h1>
         <p className="text-xs text-charcoal-400 mt-1">
           Share textbook copies with peer students across India. You can exchange, rent, or sell.
         </p>

@@ -4,7 +4,7 @@ import { Navbar } from '@/components/Navbar';
 import { Footer } from '@/components/Footer';
 
 export const metadata: Metadata = {
-  title: 'BookLoop | Community-Powered Book Exchange, Rental & Learning Marketplace',
+  title: 'Pustak | Community-Powered Book Exchange, Rental & Learning Marketplace',
   description:
     'Affordable academic and literature access for students across India. Swap physical textbooks through barter, rent for semester needs, or buy and sell second-hand books safely.',
   keywords: [

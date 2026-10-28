@@ -50,7 +50,7 @@ export default function LoginPage() {
           <div className="w-12 h-12 rounded-2xl bg-forest text-white flex items-center justify-center mx-auto shadow-sm">
             <BookOpen className="w-6 h-6" />
           </div>
-          <h1 className="text-2xl font-serif font-black text-charcoal">Sign In to BookLoop</h1>
+          <h1 className="text-2xl font-serif font-black text-charcoal">Sign In to Pustak</h1>
           <p className="text-xs text-charcoal-400">
             Access your library, barter proposals, and textbook rentals
           </p>
@@ -134,7 +134,7 @@ export default function LoginPage() {
           </div>
           <button
             type="button"
-            onClick={() => handleQuickFill('admin@bookloop.in', 'Admin@123')}
+            onClick={() => handleQuickFill('admin@pustak.in', 'Admin@123')}
             className="w-full p-1.5 text-center bg-amber-50 rounded-lg border border-amber-200 text-amber-900 text-[11px] font-medium hover:bg-amber-100"
           >
             Quick Fill: Administrator (Ramesh Sharma)

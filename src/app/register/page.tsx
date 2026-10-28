@@ -53,7 +53,7 @@ export default function RegisterPage() {
           <div className="w-12 h-12 rounded-2xl bg-forest text-white flex items-center justify-center mx-auto shadow-sm">
             <BookOpen className="w-6 h-6" />
           </div>
-          <h1 className="text-2xl font-serif font-black text-charcoal">Join the BookLoop Community</h1>
+          <h1 className="text-2xl font-serif font-black text-charcoal">Join the Pustak Community</h1>
           <p className="text-xs text-charcoal-400">
             Share books, swap via barter, and access affordable learning materials
           </p>

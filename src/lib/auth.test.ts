@@ -51,7 +51,7 @@ describe('Auth & IDOR Security', () => {
   it('allows administrator to access any user resource', () => {
     const adminSession = {
       id: 'usr_admin',
-      email: 'admin@bookloop.in',
+      email: 'admin@pustak.in',
       name: 'Admin',
       role: Role.ADMIN,
     };

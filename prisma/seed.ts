@@ -35,7 +35,7 @@ async function main() {
   // 1. Create Users
   const admin = await prisma.user.create({
     data: {
-      email: 'admin@bookloop.in',
+      email: 'admin@pustak.in',
       passwordHash: hashedPwAdmin,
       name: 'Ramesh Sharma',
       role: Role.ADMIN,

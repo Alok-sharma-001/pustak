@@ -54,7 +54,7 @@ export default function OrdersDashboardPage() {
       <div>
         <h1 className="text-2xl font-serif font-black text-charcoal">Order & Transaction History</h1>
         <p className="text-xs text-charcoal-400 mt-1">
-          Review second-hand book purchases and book sales fulfilled through BookLoop
+          Review second-hand book purchases and book sales fulfilled through Pustak
         </p>
       </div>
 

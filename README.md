@@ -1,7 +1,7 @@
-# BookLoop 📚
+# Pustak 📚
 ### Community-Powered Book Exchange, Rental, Resale and Learning Marketplace
 
-**BookLoop** is a production-oriented web platform built to help students, competitive-exam aspirants (NEET, JEE, UPSC, SSC), and book lovers access physical books affordably across India.
+**Pustak** is a production-oriented web platform built to help students, competitive-exam aspirants (NEET, JEE, UPSC, SSC), and book lovers access physical books affordably across India.
 
 ---
 
@@ -80,7 +80,7 @@ npx tsx prisma/seed.ts
 ```
 
 *Seed fixtures include:*
-- **Admin**: `admin@bookloop.in` (Password: `Admin@123`)
+- **Admin**: `admin@pustak.in` (Password: `Admin@123`)
 - **NEET Student**: `priya.sharma@neet.in` (Password: `Priya@123`)
 - **JEE Student**: `rohit.verma@iitb.ac.in` (Password: `Rohit@123`)
 - **UPSC Student**: `ananya.iyer@ias.gov.in` (Password: `Ananya@123`)
