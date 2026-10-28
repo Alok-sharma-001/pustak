@@ -1,0 +1,523 @@
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+enum Role {
+  USER
+  ADMIN
+}
+
+enum ListingType {
+  EXCHANGE
+  RENT
+  SALE
+  FREE_LENDING
+  DONATION
+}
+
+enum BookCondition {
+  NEW
+  LIKE_NEW
+  GOOD
+  ACCEPTABLE
+}
+
+enum ListingStatus {
+  ACTIVE
+  PAUSED
+  COMMITTED
+  COMPLETED
+  ARCHIVED
+}
+
+enum BarterStatus {
+  PENDING
+  ACCEPTED
+  DECLINED
+  ARRANGING_HANDOVER
+  IN_PROGRESS
+  COMPLETED
+  CANCELLED
+  DISPUTED
+}
+
+enum RentalStatus {
+  REQUESTED
+  APPROVED
+  PAYMENT_PENDING
+  ACTIVE
+  RETURN_REQUESTED
+  RETURNED
+  DEPOSIT_SETTLED
+  CANCELLED
+  DISPUTED
+}
+
+enum OrderStatus {
+  PENDING
+  PAID
+  CONFIRMED
+  SHIPPED_OR_HANDED_OVER
+  COMPLETED
+  CANCELLED
+  REFUNDED
+}
+
+enum PaymentStatus {
+  INITIATED
+  SUCCESS
+  FAILED
+  REFUNDED
+}
+
+enum PaymentProvider {
+  RAZORPAY
+  SIMULATED_DEV
+}
+
+enum NotificationType {
+  BARTER_REQUEST
+  BARTER_UPDATE
+  RENTAL_UPDATE
+  ORDER_UPDATE
+  RETURN_REMINDER
+  MATCH_FOUND
+  SYSTEM_ALERT
+}
+
+enum ReportStatus {
+  PENDING
+  UNDER_REVIEW
+  RESOLVED
+  DISMISSED
+}
+
+enum DisputeStatus {
+  OPEN
+  UNDER_INVESTIGATION
+  RESOLVED_REFUNDED
+  RESOLVED_DENIED
+  CLOSED
+}
+
+model User {
+  id            String    @id @default(cuid())
+  email         String    @unique
+  passwordHash  String
+  name          String
+  role          Role      @default(USER)
+  avatarUrl     String?
+  college       String?
+  examFocus     String?   // e.g. "NEET", "JEE", "UPSC", "SSC", "College / Degree"
+  city          String?
+  state         String?
+  pincode       String?
+  isVerified    Boolean   @default(false)
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  // Relations
+  listings              Listing[]
+  userBooks             UserBook[]
+  wantedBooks           WantedBook[]
+  savedListings         SavedListing[]
+  initiatedBarters      BarterRequest[]  @relation("BarterRequester")
+  receivedBarters       BarterRequest[]  @relation("BarterResponder")
+  rentals               Rental[]         @relation("RentalUser")
+  ordersAsBuyer         Order[]          @relation("OrderBuyer")
+  ordersAsSeller        Order[]          @relation("OrderSeller")
+  payments              Payment[]
+  reviewsGiven          Review[]         @relation("ReviewsGiven")
+  reviewsReceived       Review[]         @relation("ReviewsReceived")
+  conversationsAsUser1  Conversation[]   @relation("ConvUser1")
+  conversationsAsUser2  Conversation[]   @relation("ConvUser2")
+  messagesSent          Message[]
+  notifications         Notification[]
+  reportsSubmitted      Report[]         @relation("ReportSubmitter")
+  reportsAgainst        Report[]         @relation("ReportedUser")
+  disputesInitiated     Dispute[]        @relation("DisputeInitiator")
+  disputesDefended      Dispute[]        @relation("DisputeRespondent")
+  auditLogs             AuditLog[]
+
+  @@index([email])
+  @@index([city, state])
+}
+
+model Book {
+  id          String      @id @default(cuid())
+  isbn        String?
+  title       String
+  author      String
+  edition     String?
+  publisher   String?
+  subject     String?
+  category    String      // e.g. "Medical / NEET", "Engineering / JEE", "UPSC / Civil Services", "College Textbooks"
+  language    String      @default("English")
+  coverImage  String?
+  description String?
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
+
+  listings    Listing[]
+  userBooks   UserBook[]
+
+  @@index([isbn])
+  @@index([title])
+  @@index([author])
+  @@index([category])
+}
+
+model Listing {
+  id                  String        @id @default(cuid())
+  userId              String
+  bookId              String
+  listingType         ListingType
+  condition           BookCondition
+  askingPrice         Float?        // for SALE
+  rentalRateDaily     Float?        // for RENT
+  rentalPeriodDaysMin Int?          // for RENT
+  rentalPeriodDaysMax Int?          // for RENT
+  depositAmount       Float?        // for RENT
+  description         String
+  city                String
+  state               String
+  pincode             String?
+  status              ListingStatus @default(ACTIVE)
+  images              String[]      @default([])
+  viewCount           Int           @default(0)
+  createdAt           DateTime      @default(now())
+  updatedAt           DateTime      @updatedAt
+
+  user                User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  book                Book          @relation(fields: [bookId], references: [id], onDelete: Restrict)
+  
+  barterRequestsAsRequested BarterRequest[] @relation("RequestedListing")
+  barterRequestsAsOffered   BarterRequest[] @relation("OfferedListing")
+  rentals             Rental[]
+  orders              Order[]
+  savedListings       SavedListing[]
+  conversations       Conversation[]
+  reports             Report[]
+
+  @@index([userId])
+  @@index([bookId])
+  @@index([status, listingType])
+  @@index([city, state])
+}
+
+model UserBook {
+  id                    String        @id @default(cuid())
+  userId                String
+  bookId                String
+  isAvailableForExchange Boolean      @default(false)
+  isAvailableForLend    Boolean       @default(false)
+  isAvailableForSale    Boolean       @default(false)
+  isAvailableForRent    Boolean       @default(false)
+  condition             BookCondition @default(GOOD)
+  notes                 String?
+  createdAt             DateTime      @default(now())
+  updatedAt             DateTime      @updatedAt
+
+  user                  User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  book                  Book          @relation(fields: [bookId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, bookId])
+  @@index([userId])
+}
+
+model WantedBook {
+  id                      String        @id @default(cuid())
+  userId                  String
+  title                   String
+  author                  String?
+  isbn                    String?
+  subject                 String?
+  preferredCondition      BookCondition?
+  preferredTransactionType ListingType?
+  minEdition              String?
+  createdAt               DateTime      @default(now())
+  updatedAt               DateTime      @updatedAt
+
+  user                    User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([isbn])
+  @@index([title])
+}
+
+model SavedListing {
+  id        String   @id @default(cuid())
+  userId    String
+  listingId String
+  createdAt DateTime @default(now())
+
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  listing   Listing  @relation(fields: [listingId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, listingId])
+}
+
+model BarterRequest {
+  id                  String        @id @default(cuid())
+  requesterId         String
+  responderId         String
+  requestedListingId  String
+  offeredListingId    String
+  status              BarterStatus  @default(PENDING)
+  meetingNotes        String?
+  completedAt         DateTime?
+  cancelledAt         DateTime?
+  cancellationReason  String?
+  createdAt           DateTime      @default(now())
+  updatedAt           DateTime      @updatedAt
+
+  requester           User          @relation("BarterRequester", fields: [requesterId], references: [id], onDelete: Cascade)
+  responder           User          @relation("BarterResponder", fields: [responderId], references: [id], onDelete: Cascade)
+  requestedListing    Listing       @relation("RequestedListing", fields: [requestedListingId], references: [id], onDelete: Restrict)
+  offeredListing      Listing       @relation("OfferedListing", fields: [offeredListingId], references: [id], onDelete: Restrict)
+  disputes            Dispute[]
+  reviews             Review[]
+
+  @@index([requesterId])
+  @@index([responderId])
+  @@index([status])
+}
+
+model Rental {
+  id                    String        @id @default(cuid())
+  renterId              String
+  listingId             String
+  startDate             DateTime
+  endDate               DateTime
+  dailyRate             Float
+  rentalFee             Float
+  depositAmount         Float
+  serviceFee            Float
+  totalAmount           Float
+  status                RentalStatus  @default(REQUESTED)
+  handoverConfirmedAt   DateTime?
+  returnConfirmedAt     DateTime?
+  depositRefundedAmount Float?
+  depositDeductedAmount Float?
+  deductionReason       String?
+  createdAt             DateTime      @default(now())
+  updatedAt             DateTime      @updatedAt
+
+  renter                User          @relation("RentalUser", fields: [renterId], references: [id], onDelete: Cascade)
+  listing               Listing       @relation(fields: [listingId], references: [id], onDelete: Restrict)
+  payments              Payment[]
+  disputes              Dispute[]
+  reviews               Review[]
+
+  @@index([renterId])
+  @@index([listingId])
+  @@index([status])
+}
+
+model Order {
+  id              String        @id @default(cuid())
+  buyerId         String
+  sellerId        String
+  listingId       String
+  itemPrice       Float
+  platformFee     Float
+  totalAmount     Float
+  status          OrderStatus   @default(PENDING)
+  shippingAddress String?
+  trackingNumber  String?
+  handoverNotes   String?
+  completedAt     DateTime?
+  cancelledAt     DateTime?
+  refundedAt      DateTime?
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+
+  buyer           User          @relation("OrderBuyer", fields: [buyerId], references: [id], onDelete: Cascade)
+  seller          User          @relation("OrderSeller", fields: [sellerId], references: [id], onDelete: Cascade)
+  listing         Listing       @relation(fields: [listingId], references: [id], onDelete: Restrict)
+  payments        Payment[]
+  reviews         Review[]
+  disputes        Dispute[]
+
+  @@index([buyerId])
+  @@index([sellerId])
+  @@index([listingId])
+  @@index([status])
+}
+
+model Payment {
+  id              String          @id @default(cuid())
+  orderId         String?
+  rentalId        String?
+  userId          String
+  provider        PaymentProvider @default(RAZORPAY)
+  transactionId   String          @unique
+  orderRef        String          // Razorpay order_id or test simulator ref
+  amount          Float
+  currency        String          @default("INR")
+  status          PaymentStatus   @default(INITIATED)
+  signature       String?
+  webhookEventId  String?
+  rawWebhookEvent Json?
+  createdAt       DateTime        @default(now())
+  updatedAt       DateTime        @updatedAt
+
+  user            User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  order           Order?          @relation(fields: [orderId], references: [id], onDelete: SetNull)
+  rental          Rental?         @relation(fields: [rentalId], references: [id], onDelete: SetNull)
+
+  @@index([userId])
+  @@index([orderId])
+  @@index([rentalId])
+  @@index([orderRef])
+}
+
+model Review {
+  id              String        @id @default(cuid())
+  reviewerId      String
+  targetUserId    String
+  orderId         String?
+  rentalId        String?
+  barterId        String?
+  rating          Int           // 1 to 5
+  comment         String
+  createdAt       DateTime      @default(now())
+
+  reviewer        User          @relation("ReviewsGiven", fields: [reviewerId], references: [id], onDelete: Cascade)
+  targetUser      User          @relation("ReviewsReceived", fields: [targetUserId], references: [id], onDelete: Cascade)
+  order           Order?        @relation(fields: [orderId], references: [id], onDelete: SetNull)
+  rental          Rental?       @relation(fields: [rentalId], references: [id], onDelete: SetNull)
+  barter          BarterRequest? @relation(fields: [barterId], references: [id], onDelete: SetNull)
+
+  @@index([targetUserId])
+  @@index([reviewerId])
+}
+
+model Conversation {
+  id              String        @id @default(cuid())
+  participant1Id  String
+  participant2Id  String
+  listingId       String?
+  lastMessageAt   DateTime      @default(now())
+  createdAt       DateTime      @default(now())
+
+  participant1    User          @relation("ConvUser1", fields: [participant1Id], references: [id], onDelete: Cascade)
+  participant2    User          @relation("ConvUser2", fields: [participant2Id], references: [id], onDelete: Cascade)
+  listing         Listing?      @relation(fields: [listingId], references: [id], onDelete: SetNull)
+  messages        Message[]
+
+  @@unique([participant1Id, participant2Id, listingId])
+  @@index([participant1Id])
+  @@index([participant2Id])
+}
+
+model Message {
+  id              String        @id @default(cuid())
+  conversationId  String
+  senderId        String
+  content         String
+  readAt          DateTime?
+  createdAt       DateTime      @default(now())
+
+  conversation    Conversation  @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+  sender          User          @relation(fields: [senderId], references: [id], onDelete: Cascade)
+
+  @@index([conversationId])
+  @@index([senderId])
+}
+
+model Notification {
+  id        String           @id @default(cuid())
+  userId    String
+  type      NotificationType
+  title     String
+  message   String
+  link      String?
+  read      Boolean          @default(false)
+  createdAt DateTime         @default(now())
+
+  user      User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, read])
+}
+
+model Report {
+  id                String       @id @default(cuid())
+  reporterId        String
+  reportedListingId String?
+  reportedUserId    String?
+  reason            String
+  details           String
+  status            ReportStatus @default(PENDING)
+  moderatorNotes    String?
+  createdAt         DateTime     @default(now())
+  updatedAt         DateTime     @updatedAt
+
+  reporter          User         @relation("ReportSubmitter", fields: [reporterId], references: [id], onDelete: Cascade)
+  reportedListing   Listing?     @relation(fields: [reportedListingId], references: [id], onDelete: SetNull)
+  reportedUser      User?        @relation("ReportedUser", fields: [reportedUserId], references: [id], onDelete: SetNull)
+
+  @@index([reporterId])
+  @@index([status])
+}
+
+model Dispute {
+  id              String        @id @default(cuid())
+  initiatorId     String
+  respondentId    String
+  rentalId        String?
+  barterId        String?
+  orderId         String?
+  reason          String
+  details         String
+  evidenceUrls    String[]      @default([])
+  status          DisputeStatus @default(OPEN)
+  resolution      String?
+  resolvedBy      String?
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+
+  initiator       User          @relation("DisputeInitiator", fields: [initiatorId], references: [id], onDelete: Cascade)
+  respondent      User          @relation("DisputeRespondent", fields: [respondentId], references: [id], onDelete: Cascade)
+  rental          Rental?       @relation(fields: [rentalId], references: [id], onDelete: SetNull)
+  barter          BarterRequest? @relation(fields: [barterId], references: [id], onDelete: SetNull)
+  order           Order?        @relation(fields: [orderId], references: [id], onDelete: SetNull)
+
+  @@index([initiatorId])
+  @@index([respondentId])
+  @@index([status])
+}
+
+model AuditLog {
+  id        String   @id @default(cuid())
+  action    String
+  entity    String
+  entityId  String
+  userId    String?
+  ipAddress String?
+  details   Json?
+  createdAt DateTime @default(now())
+
+  user      User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@index([entity, entityId])
+  @@index([userId])
+}
+
+model EmailOutbox {
+  id        String   @id @default(cuid())
+  to        String
+  subject   String
+  body      String
+  status    String   @default("QUEUED") // QUEUED, SENT, FAILED
+  error     String?
+  createdAt DateTime @default(now())
+  sentAt    DateTime?
+
+  @@index([status])
+}
