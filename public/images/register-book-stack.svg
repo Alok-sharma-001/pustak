@@ -1,0 +1,157 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 220" fill="none" width="100%" height="100%">
+  <defs>
+    <!-- Soft Shadows -->
+    <filter id="regShadow" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="6" stdDeviation="7" flood-color="#14261B" flood-opacity="0.16" />
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#14261B" flood-opacity="0.08" />
+    </filter>
+
+    <!-- Book 1: Learn (Forest Green) -->
+    <linearGradient id="rBook1Spine" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#469470" />
+      <stop offset="25%" stop-color="#327A57" />
+      <stop offset="85%" stop-color="#245C42" />
+      <stop offset="100%" stop-color="#18422F" />
+    </linearGradient>
+    <linearGradient id="rBook1Top" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#55A583" />
+      <stop offset="100%" stop-color="#327A57" />
+    </linearGradient>
+
+    <!-- Book 2: Share (Warm Honey / Ochre) -->
+    <linearGradient id="rBook2Spine" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#F2A649" />
+      <stop offset="25%" stop-color="#E28F2D" />
+      <stop offset="85%" stop-color="#C67317" />
+      <stop offset="100%" stop-color="#9E570A" />
+    </linearGradient>
+    <linearGradient id="rBook2Top" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F6B35E" />
+      <stop offset="100%" stop-color="#D98322" />
+    </linearGradient>
+
+    <!-- Book 3: Grow (Terracotta / Coral) -->
+    <linearGradient id="rBook3Spine" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#EB7C63" />
+      <stop offset="25%" stop-color="#DB6348" />
+      <stop offset="85%" stop-color="#B8472E" />
+      <stop offset="100%" stop-color="#8F311C" />
+    </linearGradient>
+    <linearGradient id="rBook3Top" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F08E77" />
+      <stop offset="100%" stop-color="#CE5439" />
+    </linearGradient>
+
+    <!-- Book 4: Together (Ocean Blue) -->
+    <linearGradient id="rBook4Spine" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#4F97BE" />
+      <stop offset="25%" stop-color="#3A7F9E" />
+      <stop offset="85%" stop-color="#285E78" />
+      <stop offset="100%" stop-color="#1A4254" />
+    </linearGradient>
+    <linearGradient id="rBook4Top" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#60A5CB" />
+      <stop offset="100%" stop-color="#337293" />
+    </linearGradient>
+
+    <!-- Pages Gradient -->
+    <linearGradient id="rPagesGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#EDE7DA" />
+      <stop offset="40%" stop-color="#FAF8F3" />
+      <stop offset="100%" stop-color="#E5DEC9" />
+    </linearGradient>
+
+    <!-- Pot Gradients -->
+    <linearGradient id="rPotGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E27855" />
+      <stop offset="100%" stop-color="#A84B2D" />
+    </linearGradient>
+    <linearGradient id="rPotRim" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#EB8766" />
+      <stop offset="100%" stop-color="#B85536" />
+    </linearGradient>
+
+    <!-- Plant Leaves -->
+    <linearGradient id="rLeaf1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#58A37E" />
+      <stop offset="100%" stop-color="#245C42" />
+    </linearGradient>
+    <linearGradient id="rLeaf2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#6DB792" />
+      <stop offset="100%" stop-color="#2D6F50" />
+    </linearGradient>
+  </defs>
+
+  <!-- BACKGROUND FOLIAGE (On Right) -->
+  <g opacity="0.95">
+    <path d="M 275 160 C 295 125 292 90 274 70 C 265 92 272 130 275 160 Z" fill="url(#rLeaf1)" />
+    <path d="M 262 130 C 285 115 290 95 278 78 C 266 90 262 112 262 130 Z" fill="url(#rLeaf2)" />
+    <path d="M 285 142 C 302 122 305 102 296 88 C 286 98 284 122 285 142 Z" fill="url(#rLeaf1)" opacity="0.8" />
+  </g>
+
+  <!-- BASE GROUND SHADOW -->
+  <ellipse cx="165" cy="188" rx="120" ry="12" fill="#1B2920" opacity="0.14" filter="url(#regShadow)" />
+
+  <!-- ==================== POTTED PLANT (ON LEFT) ==================== -->
+  <g id="pottedPlant" filter="url(#regShadow)" transform="translate(48, 100)">
+    <!-- Plant Leaves -->
+    <path d="M 20 40 C 8 22 6 -2 18 -14 C 28 -2 26 22 20 40 Z" fill="url(#rLeaf1)" />
+    <path d="M 24 34 C 38 18 50 6 62 -2 C 56 14 42 28 24 34 Z" fill="url(#rLeaf2)" />
+    <path d="M 16 35 C 2 25 -10 14 -18 2 C -6 14 6 26 16 35 Z" fill="url(#rLeaf2)" />
+    <path d="M 22 24 C 26 5 36 -10 46 -20 C 44 -2 32 14 22 24 Z" fill="url(#rLeaf1)" opacity="0.9" />
+
+    <!-- Pot Body -->
+    <polygon points="8,50 34,50 30,80 12,80" fill="url(#rPotGrad)" />
+    <!-- Pot Rim -->
+    <rect x="6" y="45" width="30" height="7" rx="2.5" fill="url(#rPotRim)" />
+    <!-- Pot Shadow Accent -->
+    <line x1="13" y1="78" x2="29" y2="78" stroke="#7A331C" stroke-width="1.5" />
+  </g>
+
+  <!-- ==================== BOOK STACK ==================== -->
+  <g id="bookStack" filter="url(#regShadow)">
+    <!-- 4. BOTTOM BOOK: TOGETHER (BLUE) -->
+    <g id="bTogether">
+      <polygon points="96,146 228,146 262,128 130,128" fill="url(#rBook4Top)" />
+      <polygon points="228,146 262,128 262,148 228,168" fill="url(#rPagesGrad)" />
+      <path d="M 94 146 Q 92 157 94 168 L 228 168 L 228 146 Z" fill="url(#rBook4Spine)" />
+      <line x1="106" y1="146" x2="106" y2="168" stroke="#77C2EB" stroke-width="1.2" opacity="0.6" />
+      <text x="162" y="160" fill="#FFFFFF" font-family="'Merriweather', Georgia, serif" font-size="13" font-weight="900" letter-spacing="2" text-anchor="middle">
+        Together
+      </text>
+    </g>
+
+    <!-- 3. BOOK: GROW (CORAL) -->
+    <g id="bGrow" transform="translate(4, -19)">
+      <polygon points="96,146 224,146 256,128 128,128" fill="url(#rBook3Top)" />
+      <polygon points="224,146 256,128 256,146 224,165" fill="url(#rPagesGrad)" />
+      <path d="M 94 146 Q 92 155 94 165 L 224 165 L 224 146 Z" fill="url(#rBook3Spine)" />
+      <line x1="106" y1="146" x2="106" y2="165" stroke="#F5A08C" stroke-width="1.2" opacity="0.6" />
+      <text x="160" y="159" fill="#FFFFFF" font-family="'Merriweather', Georgia, serif" font-size="13.5" font-weight="900" letter-spacing="2" text-anchor="middle">
+        Grow
+      </text>
+    </g>
+
+    <!-- 2. BOOK: SHARE (HONEY/OCHRE) -->
+    <g id="bShare" transform="translate(0, -38)">
+      <polygon points="98,146 228,146 258,128 128,128" fill="url(#rBook2Top)" />
+      <polygon points="228,146 258,128 258,145 228,163" fill="url(#rPagesGrad)" />
+      <path d="M 96 146 Q 94 154 96 163 L 228 163 L 228 146 Z" fill="url(#rBook2Spine)" />
+      <line x1="108" y1="146" x2="108" y2="163" stroke="#FBD188" stroke-width="1.2" opacity="0.7" />
+      <text x="164" y="158" fill="#FFFFFF" font-family="'Merriweather', Georgia, serif" font-size="13.5" font-weight="900" letter-spacing="2" text-anchor="middle">
+        Share
+      </text>
+    </g>
+
+    <!-- 1. TOP BOOK: LEARN (GREEN) -->
+    <g id="bLearn" transform="translate(3, -56)">
+      <polygon points="96,144 222,144 252,126 126,126" fill="url(#rBook1Top)" />
+      <polygon points="222,144 252,126 252,142 222,160" fill="url(#rPagesGrad)" />
+      <path d="M 94 144 Q 92 152 94 160 L 222 160 L 222 144 Z" fill="url(#rBook1Spine)" />
+      <line x1="106" y1="144" x2="106" y2="160" stroke="#68C79B" stroke-width="1.2" opacity="0.7" />
+      <text x="158" y="155" fill="#FFFFFF" font-family="'Merriweather', Georgia, serif" font-size="13.5" font-weight="900" letter-spacing="2" text-anchor="middle">
+        Learn
+      </text>
+    </g>
+  </g>
+</svg>

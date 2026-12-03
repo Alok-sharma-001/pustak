@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 240" fill="none" width="100%" height="100%">
+  <defs>
+    <!-- Soft Shadows -->
+    <filter id="handShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#1F2E24" flood-opacity="0.12" />
+    </filter>
+
+    <!-- Green Book Gradients -->
+    <linearGradient id="greenBookCover" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3D8262" />
+      <stop offset="100%" stop-color="#245C46" />
+    </linearGradient>
+
+    <!-- Coral/Terracotta Book Gradients -->
+    <linearGradient id="coralBookCover" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#EB7C63" />
+      <stop offset="100%" stop-color="#C75D35" />
+    </linearGradient>
+
+    <!-- Skin Gradients -->
+    <linearGradient id="leftArmSkin" x1="0%" y1="50%" x2="100%" y2="50%">
+      <stop offset="0%" stop-color="#DF9C7E" />
+      <stop offset="100%" stop-color="#EBB396" />
+    </linearGradient>
+    <linearGradient id="rightArmSkin" x1="100%" y1="50%" x2="0%" y2="50%">
+      <stop offset="0%" stop-color="#D49377" />
+      <stop offset="100%" stop-color="#E2A98E" />
+    </linearGradient>
+  </defs>
+
+  <!-- ==================== SWAP CYCLE ARROWS (BELOW) ==================== -->
+  <g id="swapArrows" stroke="#245C46" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.85">
+    <!-- Top curved arrow (pointing right-to-left) -->
+    <path d="M 195 62 C 182 52 165 48 145 52 C 135 55 125 60 118 68" fill="none" />
+    <path d="M 125 58 L 118 68 L 130 70" fill="none" />
+
+    <!-- Bottom curved arrow (pointing left-to-right) -->
+    <path d="M 145 178 C 160 188 178 190 195 186 C 208 182 218 175 224 165" fill="none" />
+    <path d="M 218 175 L 224 165 L 212 162" fill="none" />
+  </g>
+
+  <!-- ==================== BOOKS BEING EXCHANGED ==================== -->
+  <!-- Green Book (held by Left Hand, offered to right) -->
+  <g id="greenBook" filter="url(#handShadow)">
+    <!-- Book Body (3D angled rectangle) -->
+    <!-- Pages -->
+    <polygon points="120,95 175,70 178,92 123,117" fill="#FAF7EE" stroke="#E2DBC8" stroke-width="0.8" />
+    <line x1="123" y1="102" x2="176" y2="78" stroke="#D8CEB8" stroke-width="0.7" />
+    <line x1="123" y1="108" x2="177" y2="84" stroke="#D8CEB8" stroke-width="0.7" />
+    <!-- Cover Front -->
+    <polygon points="105,92 165,65 180,88 120,115" fill="url(#greenBookCover)" />
+    <!-- Spine Front Edge -->
+    <path d="M 105 92 Q 103 103 105 115 L 120 115 L 120 92 Z" fill="#1B4D38" />
+    <!-- Book bookmark ribbon -->
+    <path d="M 148 73 L 152 100 L 156 96 L 160 100 L 162 70" fill="#E89A3C" opacity="0.9" />
+  </g>
+
+  <!-- Coral Book (held by Right Hand, offered to left) -->
+  <g id="coralBook" filter="url(#handShadow)">
+    <!-- Book Body (3D angled rectangle) -->
+    <!-- Pages -->
+    <polygon points="165,125 220,100 223,122 168,147" fill="#FAF7EE" stroke="#E2DBC8" stroke-width="0.8" />
+    <line x1="168" y1="132" x2="221" y2="108" stroke="#D8CEB8" stroke-width="0.7" />
+    <line x1="168" y1="138" x2="222" y2="114" stroke="#D8CEB8" stroke-width="0.7" />
+    <!-- Cover Front -->
+    <polygon points="152,122 212,95 226,118 166,145" fill="url(#coralBookCover)" />
+    <!-- Spine Front Edge -->
+    <path d="M 152 122 Q 150 133 152 145 L 166 145 L 166 122 Z" fill="#9C3A1A" />
+  </g>
+
+  <!-- ==================== LEFT HAND & ARM ==================== -->
+  <g id="leftHandArm">
+    <!-- Sleeve Cuff (Ivory/Mint) -->
+    <path d="M 10 98 L 48 94 C 54 93 58 98 58 104 L 56 128 C 56 134 50 138 44 138 L 10 136 Z" fill="#EAF4EF" stroke="#CCE3D6" stroke-width="1.2" />
+
+    <!-- Forearm & Palm -->
+    <path d="M 52 100 C 65 101 82 104 96 112 C 102 116 110 120 116 125 C 119 128 122 133 118 136 C 114 139 106 138 98 135 C 84 130 68 127 52 127 Z" fill="url(#leftArmSkin)" />
+
+    <!-- Thumb (wrapping top edge of green book) -->
+    <path d="M 98 108 C 104 104 114 102 124 105 C 127 106 128 110 126 113 C 123 116 117 117 110 116 Z" fill="#F0BAA0" stroke="#D89274" stroke-width="0.8" />
+
+    <!-- Fingers (curling underneath) -->
+    <path d="M 116 124 C 122 127 127 131 126 134 C 125 137 119 137 114 135 Z" fill="#E5A88C" />
+    <path d="M 110 128 C 116 131 121 135 120 138 C 119 140 114 140 108 138 Z" fill="#DE9F84" />
+  </g>
+
+  <!-- ==================== RIGHT HAND & ARM ==================== -->
+  <g id="rightHandArm">
+    <!-- Sleeve Cuff (Terracotta/Warm tone) -->
+    <path d="M 330 115 L 292 112 C 286 111 282 116 282 122 L 284 146 C 284 152 290 156 296 155 L 330 152 Z" fill="#FDF3EE" stroke="#FBD5C5" stroke-width="1.2" />
+
+    <!-- Forearm & Palm -->
+    <path d="M 288 118 C 275 119 258 122 244 130 C 238 134 230 138 224 143 C 221 146 218 151 222 154 C 226 157 234 156 242 153 C 256 148 272 145 288 145 Z" fill="url(#rightArmSkin)" />
+
+    <!-- Thumb (wrapping top edge of coral book) -->
+    <path d="M 242 126 C 236 122 226 120 216 123 C 213 124 212 128 214 131 C 217 134 223 135 230 134 Z" fill="#EBB39B" stroke="#CE8869" stroke-width="0.8" />
+
+    <!-- Fingers (curling underneath) -->
+    <path d="M 224 142 C 218 145 213 149 214 152 C 215 155 221 155 226 153 Z" fill="#DEA185" />
+    <path d="M 230 146 C 224 149 219 153 220 156 C 221 158 226 158 232 156 Z" fill="#D7977B" />
+  </g>
+</svg>

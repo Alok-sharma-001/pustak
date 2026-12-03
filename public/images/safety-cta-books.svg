@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 140" fill="none" width="100%" height="100%">
+  <defs>
+    <filter id="ctaShadow" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#192E22" flood-opacity="0.14" />
+    </filter>
+    <linearGradient id="cBookGreen" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#3D8262" />
+      <stop offset="100%" stop-color="#1B4D36" />
+    </linearGradient>
+    <linearGradient id="cBookOrange" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#F2A649" />
+      <stop offset="100%" stop-color="#C27318" />
+    </linearGradient>
+    <linearGradient id="cBookCoral" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#EB7C63" />
+      <stop offset="100%" stop-color="#BF4D32" />
+    </linearGradient>
+    <linearGradient id="cPages" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ECE5D6" />
+      <stop offset="50%" stop-color="#FAF8F3" />
+      <stop offset="100%" stop-color="#DFD7C4" />
+    </linearGradient>
+  </defs>
+
+  <!-- Botanical Leaves at base -->
+  <g opacity="0.9">
+    <path d="M 28 112 C 14 100 12 82 20 70 C 28 82 32 98 28 112 Z" fill="#3D7E5D" />
+    <path d="M 36 98 C 20 90 14 74 20 62 C 30 70 36 86 36 98 Z" fill="#58A37E" />
+    <path d="M 172 112 C 186 100 188 82 180 70 C 172 82 168 98 172 112 Z" fill="#3D7E5D" />
+    <path d="M 164 98 C 180 90 186 74 180 62 C 170 70 164 86 164 98 Z" fill="#58A37E" />
+  </g>
+
+  <!-- Ground Shadow -->
+  <ellipse cx="100" cy="122" rx="72" ry="8" fill="#1B2920" opacity="0.14" />
+
+  <!-- Book Stack -->
+  <g filter="url(#ctaShadow)">
+    <!-- Bottom Book (Coral) -->
+    <g transform="translate(0, 0)">
+      <polygon points="40,98 135,98 162,84 66,84" fill="#CE573B" />
+      <polygon points="135,98 162,84 162,98 135,114" fill="url(#cPages)" />
+      <path d="M 38 98 Q 36 106 38 114 L 135 114 L 135 98 Z" fill="url(#cBookCoral)" />
+      <line x1="46" y1="98" x2="46" y2="114" stroke="#F5A08C" stroke-width="1.2" opacity="0.7" />
+    </g>
+
+    <!-- Middle Book (Orange / Honey) -->
+    <g transform="translate(4, -16)">
+      <polygon points="40,98 132,98 158,84 65,84" fill="#DE8C26" />
+      <polygon points="132,98 158,84 158,97 132,112" fill="url(#cPages)" />
+      <path d="M 38 98 Q 36 105 38 112 L 132 112 L 132 98 Z" fill="url(#cBookOrange)" />
+      <line x1="46" y1="98" x2="46" y2="112" stroke="#F8CF7D" stroke-width="1.2" opacity="0.7" />
+    </g>
+
+    <!-- Top Book (Forest Green) -->
+    <g transform="translate(8, -32)">
+      <polygon points="40,98 128,98 154,84 64,84" fill="#2E7050" />
+      <polygon points="128,98 154,84 154,96 128,110" fill="url(#cPages)" />
+      <path d="M 38 98 Q 36 104 38 110 L 128 110 L 128 98 Z" fill="url(#cBookGreen)" />
+      <line x1="46" y1="98" x2="46" y2="110" stroke="#68C79B" stroke-width="1.2" opacity="0.7" />
+    </g>
+  </g>
+</svg>

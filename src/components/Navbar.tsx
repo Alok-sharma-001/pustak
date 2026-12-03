@@ -67,49 +67,28 @@ export function Navbar() {
   };
 
   return (
-    <header className="sticky top-0 z-40 bg-ivory/90 backdrop-blur-md border-b border-warmGray-border">
+    <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-warmGray-border">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16 gap-4">
           {/* Logo */}
           <Link href="/" className="flex items-center gap-2.5 flex-shrink-0 group">
-            <div className="w-10 h-10 rounded-xl bg-forest flex items-center justify-center text-white shadow-sm group-hover:bg-forest-600 transition-colors">
+            <div className="w-9 h-9 rounded-lg bg-forest flex items-center justify-center text-white shadow-sm group-hover:bg-forest-600 transition-colors">
               <BookOpen className="w-5 h-5" />
             </div>
-            <div>
-              <span className="font-serif font-black text-xl tracking-tight text-forest block leading-none">
-                Pustak
-              </span>
-              <span className="text-[10px] text-charcoal-400 font-sans tracking-wider uppercase block mt-0.5">
-                Community Library
-              </span>
-            </div>
+            <span className="font-serif font-black text-xl tracking-tight text-charcoal block leading-none">
+              Pustak
+            </span>
           </Link>
 
-          {/* Search Bar (Desktop) */}
-          <form
-            onSubmit={handleSearchSubmit}
-            className="hidden md:flex flex-1 max-w-md relative"
-            role="search"
-          >
-            <input
-              type="search"
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search by title, author, NEET, JEE, UPSC, or ISBN..."
-              className="w-full pl-9 pr-4 py-2 bg-white border border-warmGray-border rounded-full text-sm text-charcoal placeholder-charcoal-400 focus:outline-none focus:ring-2 focus:ring-forest transition-all"
-            />
-            <Search className="w-4 h-4 text-charcoal-400 absolute left-3 top-2.5 pointer-events-none" />
-          </form>
-
           {/* Navigation Links (Desktop) */}
-          <nav className="hidden lg:flex items-center gap-6 text-sm font-medium text-charcoal-500">
+          <nav className="hidden md:flex items-center gap-8 text-sm font-medium text-charcoal-500">
             <Link
               href="/explore"
               className={`hover:text-forest transition-colors ${
                 pathname === '/explore' ? 'text-forest font-semibold' : ''
               }`}
             >
-              Explore
+              Explore Books
             </Link>
             <Link
               href="/how-it-works"
@@ -139,11 +118,21 @@ export function Navbar() {
 
           {/* Actions & User Menu */}
           <div className="flex items-center gap-3">
+            {/* Search Icon button */}
+            <Link
+              href="/explore"
+              className="p-2 rounded-full border border-warmGray-border text-charcoal-400 hover:text-forest hover:bg-forest-50 transition-colors"
+              aria-label="Search books"
+            >
+              <Search className="w-4 h-4" />
+            </Link>
+
+            {/* List a Book button */}
             <Link
               href="/dashboard/listings/new"
-              className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-forest text-white text-xs font-semibold hover:bg-forest-600 transition-colors shadow-sm"
+              className="hidden sm:inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full border border-forest/50 bg-white text-forest text-xs font-semibold hover:bg-forest-50 transition-colors shadow-xs"
             >
-              <PlusCircle className="w-4 h-4" />
+              <PlusCircle className="w-4 h-4 text-forest" />
               <span>List a Book</span>
             </Link>
 
@@ -152,7 +141,7 @@ export function Navbar() {
                 {/* Notifications Button */}
                 <Link
                   href="/dashboard/notifications"
-                  className="p-2 rounded-lg text-charcoal-400 hover:text-charcoal hover:bg-warmGray/50 relative transition-colors"
+                  className="p-2 rounded-full text-charcoal-400 hover:text-charcoal hover:bg-warmGray/50 relative transition-colors"
                   aria-label={`Notifications (${unreadCount} unread)`}
                 >
                   <Bell className="w-5 h-5" />
@@ -239,16 +228,16 @@ export function Navbar() {
                 </div>
               </div>
             ) : (
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-3">
                 <Link
                   href="/login"
-                  className="px-3 py-1.5 text-xs font-semibold text-charcoal hover:text-forest transition-colors"
+                  className="px-2 py-1.5 text-xs font-medium text-charcoal hover:text-forest transition-colors"
                 >
                   Sign In
                 </Link>
                 <Link
                   href="/register"
-                  className="px-3.5 py-1.5 rounded-lg bg-forest text-white text-xs font-semibold hover:bg-forest-600 transition-colors shadow-sm"
+                  className="px-4 py-2 rounded-full bg-forest text-white text-xs font-semibold hover:bg-forest-600 transition-colors shadow-xs"
                 >
                   Join Pustak
                 </Link>
